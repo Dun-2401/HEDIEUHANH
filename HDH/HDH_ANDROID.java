@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.ObjectInputStream;
+
 public class HDH_ANDROID extends HeDieuHanh {
     private String hangSanXuat;
     private String khoUngDung;
@@ -72,5 +77,29 @@ public class HDH_ANDROID extends HeDieuHanh {
         double boNhoThucTe = dungLuong * 1.05;
         System.out.println("[Android] Đã cấp phát bộ nhớ. Tổng dung lượng sử dụng: " + boNhoThucTe + " MB");
         return boNhoThucTe;
+    }
+
+
+    
+    @Override
+    public void load(String tenFile) throws Exception {
+        File file = new File(tenFile);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Không tìm thấy file: " + tenFile);
+        }
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            Object obj = ois.readObject();
+            if (!(obj instanceof HDH_ANDROID)) {
+                throw new ClassCastException("Dữ liệu trong file không phải đối tượng HDH_ANDROID!");
+            }
+            HDH_ANDROID android = (HDH_ANDROID) obj;
+            settenHDH(android.gettenHDH());
+            setphienBan(android.getphienBan());
+            setnhaPhatTrien(android.getnhaPhatTrien());
+            setkienTruc(android.getkienTruc());
+            sethangSanXuat(android.gethangSanXuat());
+            setkhoUngDung(android.getkhoUngDung());
+            System.out.println("=> Đã tải dữ liệu Android từ file '" + tenFile + "'!");
+        }
     }
 }

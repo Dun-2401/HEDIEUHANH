@@ -1,3 +1,10 @@
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+
 public abstract class HeDieuHanh implements IAction {
     private String tenHDH;
     private String phienBan;
@@ -76,6 +83,32 @@ public abstract class HeDieuHanh implements IAction {
         System.out.println("Kiến trúc: " + kienTruc);
     }
 
+
+
+    @Override
+    public void save(String tenFile) throws Exception {
+        kiemTraChuoiHopLe(tenFile, "Tên file lưu");
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(tenFile))) {
+            oos.writeObject(this);
+            System.out.println("=> Đã lưu đối tượng " + tenHDH + " ra file '" + tenFile + "'!");
+        }
+    }
+
+    @Override
+    public void load(String tenFile) throws Exception {
+        kiemTraChuoiHopLe(tenFile, "Tên file đọc");
+        File file = new File(tenFile);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Không tìm thấy file: " + tenFile);
+        }
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            HeDieuHanh obj = (HeDieuHanh) ois.readObject();
+            this.tenHDH = obj.tenHDH;
+            this.phienBan = obj.phienBan;
+            this.nhaPhatTrien = obj.nhaPhatTrien;
+            this.kienTruc = obj.kienTruc;
+        }
+    }
     @Override
     public abstract void chayTienTrinh(String tenTienTrinh) throws Exception;
 

@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.ObjectInputStream;
+
 public class HDH_IOS extends HeDieuHanh {
     private String thietbi;
     private String khoUngDung;
@@ -72,5 +77,29 @@ public class HDH_IOS extends HeDieuHanh {
         double boNhoThucTe = dungLuong * 0.9;
         System.out.println("[iOS] Đã cập nhật bộ nhớ. Dung lượng chiếm dụng thực tế: " + boNhoThucTe + " MB");
         return boNhoThucTe;
+    }
+
+
+
+    @Override
+    public void load(String tenFile) throws Exception {
+        File file = new File(tenFile);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Không tìm thấy file: " + tenFile);
+        }
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            Object obj = ois.readObject();
+            if (!(obj instanceof HDH_IOS)) {
+                throw new ClassCastException("Dữ liệu trong file không phải đối tượng HDH_IOS!");
+            }
+            HDH_IOS ios = (HDH_IOS) obj;
+            settenHDH(ios.gettenHDH());
+            setphienBan(ios.getphienBan());
+            setnhaPhatTrien(ios.getnhaPhatTrien());
+            setkienTruc(ios.getkienTruc());
+            setthietbi(ios.getthietbi());
+            setkhoUngDung(ios.getkhoUngDung());
+            System.out.println("=> Đã tải dữ liệu iOS từ file '" + tenFile + "'!");
+        }
     }
 }
