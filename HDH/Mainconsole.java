@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class Mainconsole {
     private static void kiemThuNgoaiLe() {
         System.out.println("--- 1. KIỂM THỬ LUỒNG DỮ LIỆU HỢP LỆ ---");
         try {
