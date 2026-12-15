@@ -24,20 +24,21 @@ public class Management implements IManagement {
         String kienTruc = scanner.nextLine();
 
         switch (loai) {
-            case 1:
+            case 1 -> {
                 System.out.print("Nhập thiết bị hỗ trợ (VD: iPhone 16 Pro): ");
                 String thietBi = scanner.nextLine();
                 System.out.print("Nhập kho ứng dụng (VD: App Store): ");
                 String khoUngDungIOS = scanner.nextLine();
                 return new HDH_IOS(phienBan, kienTruc, thietBi, khoUngDungIOS);
-            case 2:
+            }
+            case 2 -> {
                 System.out.print("Nhập hãng sản xuất (VD: Samsung): ");
                 String hangSanXuat = scanner.nextLine();
                 System.out.print("Nhập kho ứng dụng (VD: Google Play): ");
                 String khoUngDungAndroid = scanner.nextLine();
                 return new HDH_ANDROID(phienBan, kienTruc, hangSanXuat, khoUngDungAndroid);
-            default:
-                throw new IllegalArgumentException("Lựa chọn không hợp lệ (chỉ nhập 1 hoặc 2)!");
+            }
+            default -> throw new IllegalArgumentException("Lựa chọn không hợp lệ (chỉ nhập 1 hoặc 2)!");
         }
     }
 
@@ -133,22 +134,21 @@ public class Management implements IManagement {
         try (BufferedWriter writer = new BufferedWriter(
                 new OutputStreamWriter(new FileOutputStream(tenFile), StandardCharsets.UTF_8))) {
             for (HeDieuHanh hdh : danhSachHDH) {
-                if (hdh instanceof HDH_IOS) {
-                    HDH_IOS ios = (HDH_IOS) hdh;
-                    writer.write(String.join("|",
+                switch (hdh) {
+                    case HDH_IOS ios -> writer.write(String.join("|",
                             "IOS",
                             ios.getphienBan(),
                             ios.getkienTruc(),
                             ios.getthietbi(),
                             ios.getkhoUngDung()));
-                } else if (hdh instanceof HDH_ANDROID) {
-                    HDH_ANDROID android = (HDH_ANDROID) hdh;
-                    writer.write(String.join("|",
+                    case HDH_ANDROID android -> writer.write(String.join("|",
                             "ANDROID",
                             android.getphienBan(),
                             android.getkienTruc(),
                             android.gethangSanXuat(),
                             android.getkhoUngDung()));
+                    default -> {
+                    }
                 }
                 writer.newLine();
             }
@@ -181,12 +181,10 @@ public class Management implements IManagement {
                 }
 
                 String loai = parts[0].trim().toUpperCase();
-                if ("IOS".equals(loai)) {
-                    danhSachTam.add(new HDH_IOS(parts[1], parts[2], parts[3], parts[4]));
-                } else if ("ANDROID".equals(loai)) {
-                    danhSachTam.add(new HDH_ANDROID(parts[1], parts[2], parts[3], parts[4]));
-                } else {
-                    throw new IOException("Loại hệ điều hành không xác định tại dòng " + dong + ": " + loai);
+                switch (loai) {
+                    case "IOS" -> danhSachTam.add(new HDH_IOS(parts[1], parts[2], parts[3], parts[4]));
+                    case "ANDROID" -> danhSachTam.add(new HDH_ANDROID(parts[1], parts[2], parts[3], parts[4]));
+                    default -> throw new IOException("Loại hệ điều hành không xác định tại dòng " + dong + ": " + loai);
                 }
             }
         }
